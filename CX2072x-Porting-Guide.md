@@ -66,7 +66,7 @@ CX2072X is an ultra-low power hifi codec with 2-watt Class-D amplifier. It also 
 Below is the block diagram of CX2072X I2S Audio Codec.
 
 Note that this block diagram below doesn’t contain all components, but only components is used by driver.
-![CX2072X Diagram]()
+![CX2072X Diagram](https://github.com/AimarLiu123/imgs/blob/master/cx2072x_diagram.png)
 
 ## CX2072X Features
 
@@ -199,7 +199,7 @@ The `simple-card` driver is put at
 
 Enable `simple-card` sound card module via "make menuconfig"
 
-![menuconfig](img/menuconfig.png)
+![menuconfig](https://github.com/AimarLiu123/imgs/blob/master/menuconfig.png)
 
 Or add the follows into the default configuration file (e.g. <your board>_defconfig )
 ```
@@ -216,7 +216,7 @@ Basically, there are 2 use cases that you might use on your board.
 
 The block diagram is shown below:
 
-![case1](img/case1.png)
+![case1](https://github.com/AimarLiu123/imgs/blob/master/case1.png)
 
 Configure **Case 1** through device tree:
 ```
@@ -252,7 +252,7 @@ sound0: sound0@0 {
 
 The block diagram is shown below:
 
-![case2](img/case2.png)
+![case2](https://github.com/AimarLiu123/imgs/blob/master/case2.png)
 
 Configure **Case 2** through device tree:
 ```
