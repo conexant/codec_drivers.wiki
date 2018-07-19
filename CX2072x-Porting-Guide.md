@@ -148,7 +148,7 @@ b. Using Board File
 
 #### a. Using Device Tree ####
 You can find the codec binding document at:
-<kernel>[/Documentation/devicetree/bindings/sound/cnxt,cx2072x.txt](/Documentation/devicetree/bindings/sound/cnxt,cx2072x.txt) on backport branches list above.
+<kernel>[/Documentation/devicetree/bindings/sound/cnxt,cx2072x.txt](https://github.com/conexant/codec_drivers/blob/rpi-4.4.y/Documentation/devicetree/bindings/sound/cnxt%2Ccx2072x.txt) on backport branches list above.
 
 Example:
 ```
