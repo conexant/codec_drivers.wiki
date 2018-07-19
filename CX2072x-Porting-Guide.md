@@ -106,7 +106,7 @@ The files associated with this device are:
 
 - [sound/soc/codecs/cx2072x.h](https://github.com/conexant/codec_drivers/blob/rpi-4.4.y/sound/soc/codecs/cx2072x.h)
 
-- [Documentation/devicetree/bindings/sound/cnxt,cx2072x.txt](https://github.com/conexant/codec_drivers/blob/rpi-4.4.y/Documentation/devicetree/bindings/sound/cnxt%2Ccx2072x.txt)
+- [Documentation/devicetree/bindings/sound/cx2072x.txt](https://github.com/conexant/codec_drivers/blob/rpi-4.4.y/Documentation/devicetree/bindings/sound/cx2072x.txt)
 
 ### Adding Codec Driver Module to Linux Kernel ###
 1. **Put driver files 'cx2072x.c' and 'cx2072x.h' at <kernel>/sound/soc/codecs**
@@ -148,7 +148,7 @@ b. Using Board File
 
 #### a. Using Device Tree ####
 You can find the codec binding document at:
-<kernel>[/Documentation/devicetree/bindings/sound/cnxt,cx2072x.txt](https://github.com/conexant/codec_drivers/blob/rpi-4.4.y/Documentation/devicetree/bindings/sound/cnxt%2Ccx2072x.txt) on backport branches list above.
+<kernel>[/Documentation/devicetree/bindings/sound/cx2072x.txt](https://github.com/conexant/codec_drivers/blob/rpi-4.4.y/Documentation/devicetree/bindings/sound/cx2072x.txt) on backport branches list above.
 
 Example:
 ```
