@@ -48,7 +48,7 @@ The followings are kernel versions we have tested.
 
 
 
-# CX9000 I2S Codec Porting Guide
+# CX9000 I2S Codec
 This is porting guide of - How to enable Synaptics CX9000 Audio Codec on Linux platform.
 
 ## CX9000 High Power Stereo ClassD Amplifier (a.k.a. Falcon)
