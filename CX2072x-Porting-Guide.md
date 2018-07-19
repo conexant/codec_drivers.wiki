@@ -310,20 +310,21 @@ We also list other supported audio serial format.
 |  SND_SOC_DAIFMT_DSP_A  | Data MSB after FRM LRC |
 |  SND_SOC_DAIFMT_DSP_B  | Data MSB during FRM LRC |
 
+Clock source should be one of below:
 
-   Clock source should be one of below:
-|          Flag          |      Description      |
-| -------------------- | ------------------- |
-| SND_SOC_DAIFMT_CBS_CFS | CX2072X is I2S slave  |
-| SND_SOC_DAIFMT_CBM_CFM | CX2072X is I2S master |
+|          Flag          |        Description        |
+| -------------------- | ----------------------- |
+| SND_SOC_DAIFMT_CBS_CFS   |        CX2072X is I2S slave          |
+| SND_SOC_DAIFMT_CBM_CFM |   CX2072X is I2S master   |
 
-   Clock type should be one of below:
-|         Flag         |           Description           |
-| ------------------ | ----------------------------- |
-| SND_SOC_DAIFMT_NB_NF | Normal bit clock + frame sync  |
-| SND_SOC_DAIFMT_NB_IF | Normal bit clock + invert Frame |
-| SND_SOC_DAIFMT_IB_NF | Invert bit clock + normal frame |
-| SND_SOC_DAIFMT_IB_IF | Invert bit clock + invert frame |
+Clock type should be one of below:
+
+|          Flag          |        Description        |
+| -------------------- | ----------------------- |
+|   SND_SOC_DAIFMT_NB_NF   |         Normal bit clock + frame sync          |
+| SND_SOC_DAIFMT_NB_IF |   Normal bit clock + invert Frame    |
+| SND_SOC_DAIFMT_IB_NF  |    Invert bit clock + normal frame    |
+|  SND_SOC_DAIFMT_IB_IF  | Invert bit clock + invert frame |
 
 2. **Configure DAPM widgets**
 ```c
