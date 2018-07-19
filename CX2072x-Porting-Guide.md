@@ -66,6 +66,7 @@ CX2072X is an ultra-low power hifi codec with 2-watt Class-D amplifier. It also 
 Below is the block diagram of CX2072X I2S Audio Codec.
 
 Note that this block diagram below doesn’t contain all components, but only components is used by driver.
+
 ![CX2072X Diagram](https://github.com/AimarLiu123/imgs/blob/master/cx2072x_diagram.png)
 
 ## CX2072X Features
