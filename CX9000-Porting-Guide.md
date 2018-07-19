@@ -113,11 +113,11 @@ This section describes the procedure to compile and integrate all the required s
 
 The files associated with this codec are:
 
-- sound/soc/codecs/cx9000.c
+- [sound/soc/codecs/cx9000.c](https://github.com/conexant/codec_drivers/blob/rpi-4.4.y/sound/soc/codecs/cx9000.c)
 
-- sound/soc/codecs/cx9000.h
+- [sound/soc/codecs/cx9000.h](https://github.com/conexant/codec_drivers/blob/rpi-4.4.y/sound/soc/codecs/cx9000.h)
 
-- Documentation/devicetree/bindings/sound/cnxt,cx9000.txt
+- [Documentation/devicetree/bindings/sound/cnxt,cx9000.txt](https://github.com/conexant/codec_drivers/blob/rpi-4.4.y/Documentation/devicetree/bindings/sound/cnxt%2Ccx9000.txt)
 
 ### Adding CX9000 Codec Module to Linux Kernel ###
 1. **Put driver files at <kernel>/sound/soc/codecs**
