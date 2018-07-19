@@ -6,7 +6,27 @@ Furthermore, the code driver is cross-version/platform. Not all kernel versions 
 
 **This tree contains many more SoC CPU and CODEC drivers than the mainline Linux kernel and is used for the development of new ASoC features and drivers.**
 
-[TOC]
+- [Introduction](#introduction)
+  * [Backport Branches](#backport-branches)
+  * [Tested Kernel Versions](#tested-kernel-versions)
+- [CX2072X I2S Codec Porting Guide](#cx2072x-i2s-codec-porting-guide)
+  * [Overview](#overview)
+  * [CX2072X Block Diagram](#cx2072x-block-diagram)
+  * [CX2072X Features](#cx2072x-features)
+  * [CX2072X Driver](#cx2072x-driver)
+    + [Source Files](#source-files)
+    + [Adding Codec Driver Module to Linux Kernel](#adding-codec-driver-module-to-linux-kernel)
+    + [Instantiate the Codec Device](#instantiate-the-codec-device)
+      - [a. Using Device Tree](#a-using-device-tree)
+      - [b. Using Board File](#b-using-board-file)
+    + [Adding ASoC Machine Driver](#adding-asoc-machine-driver)
+      - [a. Using ASoC simple-card driver](#a-using-asoc-simple-card-driver)
+      - [b. Using existing machine driver on your board](#b-using-existing-machine-driver-on-your-board)
+  * [Testing](#testing)
+  * [Amixer commands](#amixer-commands)
+  * [Troubleshooting](#troubleshooting)
+  * [References](#references)
+
 ## Backport Branches
 
 Backport branch names are in the format `SSS-vN.W.y`, where `SSS` are three-letter acronym of SoC board name. e.g.  `bbb` is "Beagle Bone Black", `N.W` are the base Linux kernel version for this branch.
