@@ -10,7 +10,7 @@ Furthermore, the codec driver is cross-version/platform. Not all kernel versions
   * [Backport Branches](#backport-branches)
   * [Tested Kernel Versions](#tested-kernel-versions)
 - [CX9000 I2S Codec](#cx9000-i2s-codec)
-  * [CX9000 High Power Stereo ClassD Amplifier](#cx9000-high-power-stereo-classd-amplifier--aka-falcon-)
+  * [CX9000 High Power Stereo ClassD Amplifier](#cx9000-high-power-stereo-classd-amplifier)
   * [CX9000 Block Diagram](#cx9000-block-diagram)
   * [CX9000 Features](#cx9000-features)
   * [CX9000 Driver](#cx9000-driver)
@@ -48,7 +48,7 @@ The followings are kernel versions we have tested.
 
 
 
-# CX9000 I2S/I2C Codec
+# CX9000 I2S Codec
 This is porting guide of - How to enable Synaptics CX9000 Audio Codec on Linux platform.
 
 ## CX9000 High Power Stereo ClassD Amplifier
