@@ -9,7 +9,7 @@ Furthermore, the code driver is cross-version/platform. Not all kernel versions 
 - [Introduction](#introduction)
   * [Backport Branches](#backport-branches)
   * [Tested Kernel Versions](#tested-kernel-versions)
-- [CX2072X I2S / I2C Codec](#cx2072x-i2s-/-i2c-codec)
+- [CX2072X I2S Codec](#cx2072x-i2s-codec)
   * [Overview](#overview)
   * [CX2072X Block Diagram](#cx2072x-block-diagram)
   * [CX2072X Features](#cx2072x-features)
@@ -54,7 +54,7 @@ The following are kernel versions we have tested.
 |     `4.10`     |     Tested     |
 |     `4.11`     |     Tested     |
 
-# CX2072X I2S / I2C Codec
+# CX2072X I2S Codec
 This is porting guide of - How to enable Synaptics CX2072X Audio Codec on Linux platform.
 
 ## Overview
