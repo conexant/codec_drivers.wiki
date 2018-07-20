@@ -198,7 +198,7 @@ The following are the steps to add `simple card plus` (based on simple card driv
 
 **Note:** simple card plus or simple card driver is based on Device Tree configurations. If your Linux kernel version doesn't support Device Tree, please utilize the existing machine driver or develop entirely new machine driver instead.
 
-### Using ASoC simple-card-plus driver
+#### Using ASoC simple-card-plus driver
 
 Put `simple-card-plus` driver code at
 
@@ -314,7 +314,7 @@ sound0: sound0@0 {
 
 
 
-### Adding the CX9000 codec driver into SoC Kconfig file
+#### Adding the CX9000 codec driver into SoC Kconfig file
 
 Add the follows in Kconfig file of your board.
 
