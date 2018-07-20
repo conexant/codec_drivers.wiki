@@ -9,7 +9,7 @@ Furthermore, the codec driver is cross-version/platform. Not all kernel versions
 - [Introduction](#introduction)
   * [Backport Branches](#backport-branches)
   * [Tested Kernel Versions](#tested-kernel-versions)
-- [CX9000 I2S Codec Porting Guide](#cx9000-i2s-codec-porting-guide)
+- [CX9000 I2S Codec](#cx9000-i2s-codec)
   * [CX9000 High Power Stereo ClassD Amplifier](#cx9000-high-power-stereo-classd-amplifier--aka-falcon-)
   * [CX9000 Block Diagram](#cx9000-block-diagram)
   * [CX9000 Features](#cx9000-features)
