@@ -224,7 +224,7 @@ config SND_SIMPLE_CARD_PLUS
           This option enables generic simple sound card plus support
 ```
 
-Enable `simple-card` sound card module via "make menuconfig"
+Enable `simple-card-plus` sound card module via "make menuconfig"
 
 ![menuconfig](https://github.com/AimarLiu123/imgs/blob/master/menuconfig.png)
 
