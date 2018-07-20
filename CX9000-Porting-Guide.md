@@ -21,7 +21,7 @@ Furthermore, the codec driver is cross-version/platform. Not all kernel versions
       - [b. Using Board File](#b-using-board-file)
     + [Adding ASoC Machine Driver](#adding-asoc-machine-driver)
       - [Using ASoC simple-card-plus driver](#using-asoc-simple-card-plus-driver)
-      - [Adding the CX9000 codec driver into SoC 'Kconfig' file](#adding-the-cx9000-codec-driver-into-soc--kconfig--file)
+      - [Adding the CX9000 codec driver into SoC Kconfig file](#adding-the-cx9000-codec-driver-into-soc-kconfig-file)
   * [Testing](#testing)
   * [Troubleshooting](#troubleshooting)
   * [References](#references)
@@ -314,7 +314,7 @@ sound0: sound0@0 {
 
 
 
-#### Adding the CX9000 codec driver into SoC 'Kconfig' file
+#### Adding the CX9000 codec driver into SoC Kconfig file
 
 Add the follows in Kconfig file of your board.
 
