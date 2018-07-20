@@ -200,10 +200,17 @@ The following are the steps to add `simple card plus` (based on simple card driv
 
 #### Using ASoC simple-card-plus driver
 
+The files associated with simple-card-plus driver are:
+
+- [sound/soc/generic/simple-card-plus.c](https://github.com/conexant/codec_drivers/blob/rpi-4.4.y/sound/soc/generic/simple-card-plus.c)
+
+- [sound/soc/generic/simple-card-plus.h](https://github.com/conexant/codec_drivers/blob/rpi-4.4.y/sound/soc/generic/simple_card_plus.h)
+
 Put `simple-card-plus` driver code at
 
 ```
 <kernel>/sound/soc/generic/simple-card-plus.c
+<kernel>/sound/soc/generic/simple-card-plus.h
 ```
 
 Add source files to Makefile
