@@ -53,6 +53,7 @@ The following are kernel versions we have tested.
 |     `4.9`      |     Tested     |
 |     `4.10`     |     Tested     |
 |     `4.11`     |     Tested     |
+|     `4.18`     |     Tested     |
 
 # CX2072X I2S Codec
 This is porting guide of - How to enable Synaptics CX2072X Audio Codec on Linux platform.
