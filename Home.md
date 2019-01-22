@@ -1,10 +1,5 @@
-Currently, we have 2 codec driver (CX2072X/CX9000) stored at the branch:
+Audio devices porting Guide:
 
-**[https://github.com/conexant/codec_drivers/tree/rpi-4.4.y](https://github.com/conexant/codec_drivers/tree/rpi-4.4.y)**
-
-Also provided their porting guide here:
-
-**[CX2072x Porting Guide](https://github.com/conexant/codec_drivers/wiki/CX2072x-Porting-Guide)**
-
-
-**[CX9000 Porting Guide](https://github.com/conexant/codec_drivers/wiki/CX9000-Porting-Guide)**
+* [CX2072x Porting Guide](https://github.com/conexant/codec_drivers/wiki/CX2072x-Porting-Guide)
+* [CX9000 Porting Guide](https://github.com/conexant/codec_drivers/wiki/CX9000-Porting-Guide)
+* [CX2092X Porting Guide](https://github.com/conexant/codec_drivers/wiki/CX2092X-Porting-Guide)
