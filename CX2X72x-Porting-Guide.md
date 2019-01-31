@@ -462,7 +462,8 @@ The following lists common issues that may be encountered when using the porting
 | CX2072X-hifi                            | Used for connecting to SoC only |
 | CX2072X-dsp                           | Used for enabling AEC reference with DSP processing |
 
-	For the smart speaker application, you must use "CX2072X-dsp". Based on this setting, this will enable the routing path for echo reference data automatically.
+
+For the smart speaker application, you must use "CX2072X-dsp". Based on this setting, this will enable the routing path for echo reference data automatically.
 
 3. **How do I dump all CX2X72X registers?**
 
