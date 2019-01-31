@@ -1,8 +1,8 @@
 # Introduction
 
-This repository aims to maintain Synaptics I2S audio device drivers to the different kernel version. We created new branches based on old kernel version branches for storing backport I2S audio driver and also other components that are required.
+This repository enables you to maintain Synaptics I2S audio device drivers to the different kernel versions. New kernel version branches, based on legacy kernel version branches, were also created for storing backport I2S audio drivers and other required components.
 
-Furthermore, the codec driver is cross-version/platform. Not all kernel versions are tested. But if you can't find the your kernel version in backport branches, you still can use the code from ANY backport branch. The supported kernel version is  `4.4` currently, and we have tested it working on `4.4` and `4.9` version already. 
+Additionally, the codec driver is cross-version/platform, and not all kernel versions are tested. However, if you cannot locate your kernel version in the backport branches, you still can use the code from ANY backport branch. The supported kernel version is currently `4.4`. Testing has validated codec drivers on versions `4.4` and `4.9.` 
 
 **This tree contains many more SoC CPU and CODEC drivers than the mainline Linux kernel and is used for the development of new ASoC features and drivers.**
 
@@ -28,17 +28,17 @@ Furthermore, the codec driver is cross-version/platform. Not all kernel versions
 
 ## Backport Branches
 
-Backport branch names are in the format `SSS-vN.W.y`, where `SSS` are three-letter acronym of SoC board name. e.g.  `bbb` is "Beagle Bone Black", `N.W` are the base Linux kernel version for this branch.
+Backport branch names use the convention `SSS-vN.W.y`, where `SSS` is a three-letter acronym of the SoC board name. e.g.  `bbb` is "Beagle Bone Black", `N.W` is the base Linux kernel version for this branch.
 
 
-| backport branch | The base of kernel branch |  SoC board name  | CX9000 driver |
+| Backport branch | The base of kernel branch |  SoC board name  | CX9000 driver |
 | :-------------: | :-----------------------: | :--------------: | :-----------: |
 |  `rpi-v4.4.y`   |          v4.4.y           | Raspberry Pi 2/3 |   Available   |
 |  `rpi-v4.9.y`   |          v4.9.y           | Raspberry Pi 2/3 |      TBD      |
 
 
 ## Tested Kernel Versions
-The followings are kernel versions we have tested.
+The table below shows kernel versions that have been tested.
 
 | Kernel Version | CX9000 driver |
 | :------------: | :-----------: |
@@ -49,7 +49,7 @@ The followings are kernel versions we have tested.
 
 
 # CX9000 I2S Codec
-This is porting guide of - How to enable Synaptics CX9000 Audio Codec on Linux platform.
+This is a porting guide for - How to enable Synaptics CX9000 Audio Codec on Linux platform.
 
 ## CX9000 High Power Stereo ClassD Amplifier
 
@@ -60,16 +60,6 @@ A programmable second order High Pass Filter, and 14-band hardware EQ can be use
 The post-processed hardware echo reference ensures maximum AEC performance for all applications including Skype for Business Certification.
 
 An I2C host control interface is provided as well as a streaming interface that supports multiple formats for host audio streaming, including I2S (Left/Right-Justified), DSP, PCM, and TDM. Multiple GPIO's are available along with a host interrupt.
-
-
-
-
-## CX9000 Block Diagram
-Below is the block diagram of CX9000 I2S Audio Codec.
-
-Note that this block diagram doesn’t contain all components, but only components is used by driver.
-![CX9000 Diagram](https://github.com/AimarLiu123/imgs/blob/master/cx9000_diagram.png)
-
 
 
 ## CX9000 Features
@@ -100,12 +90,12 @@ CX9000 is a stand-alone "Smart Amplifier", with the following features:
 
 - Fault IRQ output (open-drain)
 
-  ​
+  
 
 
 ## CX9000 Driver
 
-This section gives a step by step guide for porting CX9000 audio codec to Linux kernel `4.4`. but the concepts can be applied to any kernel after kernel `4.1`
+This section provides a step-by-step guide for porting the CX9000 audio codec to Linux kernel `4.4`. The concepts can be applied to any kernel version from kernel `4.1` forward.
 
 This section describes the procedure to compile and integrate all the required software components
 
@@ -120,46 +110,46 @@ The files associated with this codec are:
 - [Documentation/devicetree/bindings/sound/cnxt,cx9000.txt](https://github.com/conexant/codec_drivers/blob/rpi-4.4.y/Documentation/devicetree/bindings/sound/cnxt%2Ccx9000.txt)
 
 ### Adding CX9000 Codec Module to Linux Kernel ###
-1. **Put driver files at <kernel>/sound/soc/codecs**
+1. **Place driver files at <kernel>/sound/soc/codecs**
 
-2. **Open & edit <kernel>/sound/soc/codecs/Makefile**
+2. **Open and edit <kernel>/sound/soc/codecs/Makefile**
 
 3. **Add driver files to get compiled**
 
-```
+```c
 snd-soc-cx9000-objs := cx9000.o
 
 obj-$(CONFIG_SND_SOC_CX9000)   += snd-soc-cx9000.o
 ```
 
-4. **Open & edit <kernel>/sound/soc/codecs/Kconfig**
+4. **Open and edit <kernel>/sound/soc/codecs/Kconfig**
 
 5. **Add new driver options**
 
-```
+```c
 config SND_SOC_CX9000
 	tristate "Synaptics CX9000 AMPLIFIER"
  	depends on I2C
 ```
-6. **Also add the following statement within "config SND_SOC_ALL_CODECS"**
+6. **Also add the following declaration within "config SND_SOC_ALL_CODECS"**
 
-```
+```c
 select SND_SOC_CX9000 if I2C
 ```
 
 
 ### Instantiate the Codec Device ###
-Unlike PCI or USB devices. The audio codec is a platform device which is not enumerated at hardware level. Instead, software must know which device are connected on each I2C bus, and what address are using. There are two approaches to have OS knows where I2S codec is.
+Unlike PCI or USB devices, the audio codec is a platform device which is not enumerated at the hardware level. Instead, the software must recognize the device that is connected on each I2C bus, and the address that is being used. There are two approaches to ensuring that the OS identifies where the I2S codec is located.
 
-- a. Using Device Tree  (Strongly recommend)
-- b. Using Board File
+- Using Device Tree  (Strongly recommend)
+- Using Board File
 
 #### a. Using Device Tree ####
 You can find the codec binding document at:
 <kernel>/Documentation/devicetree/bindings/sound/cnxt,cx9000.txt.
 
 Example:
-```
+```c
 codec_i2c: cx9000@33 {
 	/* necessary */
 	compatible = "cnxt,cx9000";
@@ -171,14 +161,14 @@ codec_i2c: cx9000@33 {
 };
 ```
 
-Adding above into your device tree according to your board dts file.
+Add the above code into your device tree according to your board dts file.
 
-For Rpi, it should be at <kernel>/arch/arm/boot/dts/overlays/rpi-xxx.dts
+For Rpi, this should be at <kernel>/arch/arm/boot/dts/overlays/rpi-xxx.dts
 
 #### b. Using Board File ####
 
-If kernel version doesn't support Device Tree, then you need to initiate the I2S codec device through board file. The location of board file should be at <kernel>/arch/arm/mach-xxx/, where `xxx` is the name of SoC.
-Please use the following information to Instantiate the I2S codec device.
+If the kernel version does not support device tree, then you must initiate the I2S codec device through the board file. The location of board file should be at <kernel>/arch/arm/mach-xxx/, where `xxx` is the name of the SoC.
+Use the following information to Instantiate the I2S codec device.
 
 | Type        | Value    |
 | ----------- | -------- |
@@ -186,45 +176,45 @@ Please use the following information to Instantiate the I2S codec device.
 | I2C ID      | `cx9000` |
 
 ### Adding ASoC Machine Driver  ###
-The main purpose of machine driver is to glue ASoC platform and ASoC codec driver together. The location of the machine driver files should be at <kernel>/sound/soc/<SoC Name>
+The purpose of the machine driver is to glue the ASoC platform and the ASoC codec driver together. The location of the machine driver files should be at <kernel>/sound/soc/<SoC Name>
 
-e.g. For Raspberry Pi 2/3 - it is at <kernel>/sound/soc/bcm/
+e.g. For Raspberry Pi 2/3 - the location is at <kernel>/sound/soc/bcm/
 
-Basically, we suggested that you can utilize the existing machine driver or you can develop entirely new machine driver instead. Furthermore, for the latest of kernel version (kernel 4.1 later) which provides the generic ASoC machine driver - `simple card` driver which allow you to configure the machine configuration via device tree without any code change needed.
+You can use the existing machine driver or you can develop an entirely new machine driver instead. Furthermore, the current kernel version (kernel 4.1 or later) provides the generic ASoC machine driver - `simple card` driver. This enables you to modify the machine configuration via the device tree without any code changes.
 
-But `simple card` driver is not able to customize specific configuration(ex: frame size) via device tree, so we create `simple card plus` driver  to make it more flexible on different platform.
+However, the `simple card` driver is not able to customize specific configurations (ex: frame size) via the device tree. Thus, we have created a  `simple card plus` driver to allow more flexibility for varied configurations and to adapt to different platforms.
 
-The following are the steps to add `simple card plus` (based on simple card driver of Linux kernel 4.4 ) driver into kernel:
+The following shows the steps required to add `simple card plus` (based on the simple card driver of the  Linux kernel 4.4 ) driver into the kernel:
 
-**Note:** simple card plus or simple card driver is based on Device Tree configurations. If your Linux kernel version doesn't support Device Tree, please utilize the existing machine driver or develop entirely new machine driver instead.
+**Note:** Simple card plus or simple card driver is based on device tree configurations. If your Linux kernel version does not support device tree, then use the existing machine driver or develop an entirely new machine driver instead.
 
 #### Using ASoC simple-card-plus driver
 
-The files associated with simple-card-plus driver are:
+The files associated with the simple-card-plus driver are:
 
 - [sound/soc/generic/simple-card-plus.c](https://github.com/conexant/codec_drivers/blob/rpi-4.4.y/sound/soc/generic/simple-card-plus.c)
 
 - [sound/soc/generic/simple-card-plus.h](https://github.com/conexant/codec_drivers/blob/rpi-4.4.y/sound/soc/generic/simple_card_plus.h)
 
-Put `simple-card-plus` driver code at
+Place `simple-card-plus` driver code at:
 
-```
+```c
 <kernel>/sound/soc/generic/simple-card-plus.c
 <kernel>/sound/soc/generic/simple-card-plus.h
 ```
 
-Add source files to Makefile
+Add source files to Makefile.
 
-```
+```c
 snd-soc-simple-card-plus-objs   := simple-card-plus.o
 
 obj-$(CONFIG_SND_SIMPLE_CARD_PLUS)          += snd-soc-simple-card-plus.o
 
 ```
 
-Add new option into Kconfig
+Add a new option into Kconfig.
 
-```
+```c
 config SND_SIMPLE_CARD_PLUS
         tristate "ASoC Simple sound card plus support"
         help
@@ -233,19 +223,19 @@ config SND_SIMPLE_CARD_PLUS
 
 Enable `simple-card-plus` sound card module via "make menuconfig"
 
-![menuconfig](https://github.com/AimarLiu123/imgs/blob/master/menuconfig.png)
+![menuconfig](https://user-images.githubusercontent.com/25654620/52042492-51314f00-2578-11e9-97ff-2aca00738256.png)
 
-Or add the following line into the default configuration file (e.g. bcm2709_defconfig )
+Or, add the following line into the default configuration file (e.g. bcm2709_defconfig )
 
-```
+```c
 CONFIG_SND_SIMPLE_CARD_PLUS=m
 ```
 
-Then add the following few line into device tree for the `simple-card-plus` configuration.
+Then add the following lines into the device tree for the `simple-card-plus` configuration.
 
 Example:
 
-```
+```c
 sound0: sound0@0 {
     compatible = "simple-audio-card-plus";
 	pinctrl-names = "default", "mute";
@@ -323,11 +313,11 @@ sound0: sound0@0 {
 
 #### Adding the CX9000 codec driver into SoC Kconfig file
 
-Add the follows in Kconfig file of your board.
+Add the following into the Kconfig file of your board.
 
-e.g. For Raspberry Pi 2/3 - it is at <kernel>/sound/soc/bcm/Kconfig
+e.g. For Raspberry Pi 2/3 - this is located at <kernel>/sound/soc/bcm/Kconfig
 
-```
+```c
 config SND_BCM2708_SOC_CX9000_I2S
 	tristate "Support for CX9000 EVK (I2S)"
 	depends on SND_BCM2708_SOC_I2S || SND_BCM2835_SOC_I2S
@@ -337,47 +327,46 @@ config SND_BCM2708_SOC_CX9000_I2S
           the CX9000 I2S interface.
 ```
 
-Finally, enable it with adding the following configuration in board defconfig file.
+Finally, enable the driver by adding the following configuration in the board defconfig file.
 
- e.g. For Raspberry Pi 2/3 - it is put at <kernel>/arch/arm/configs/bcm2709_defconfig
+ e.g. For Raspberry Pi 2/3 - this is located at <kernel>/arch/arm/configs/bcm2709_defconfig
 
-```
+```c
 CONFIG_SND_BCM2708_SOC_CX9000_I2S=m
 ```
 ## Testing
 
-If driver is porting properly, you can see the card info with using the command:
+If the codec driver is porting properly, you can see the card information using the following command:
 
-```
+```shell
 root@raspberrypi:~ aplay -l
 ```
 
-You will see the info as follows, where `smartspkXXXXX`is the card name.
+The following shows an example of the resulting information, where `smartspkXXXXX`is the card name.
 
-```
+```shell
 **** List of PLAYBACK Hardware Devices ****
 card 0: smartspkxxxx [smartspkxxxx], deivce 0: xxxxx
 ....
 ```
 
-Also can play any wave file with using the command.
+You can play any wave file using a command such as:
 
-```
+```shell
 root@raspberrypi:~# aplay -Dhw:0 test.wav
 ```
-Above '0' means the card number that we got from  "aplay -l"
+The above-listed '0' shows the card number returned after entering "aplay -l"
 
 
 
-Also can use alsamixer to control soundcard driver
+You can also use the alsamixer command to control the soundcard driver:
 
-```
+```shell
 alsamixer -c 0                            ## 0: means sound card number
 ```
 
 
-![alsamixer](https://github.com/AimarLiu123/imgs/blob/master/alsamixer.png)
-
+![alsamixer](https://user-images.githubusercontent.com/25654620/52042498-52fb1280-2578-11e9-970c-9164aa206bf3.png)
 
 
 ## Troubleshooting
