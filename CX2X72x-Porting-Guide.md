@@ -135,10 +135,10 @@ config SND_SOC_CX2072X
 6. **Add the following declaration within SND_SOC_ALL_CODECS**
 
 ```c
-select SND_SOC_CX2X72X if I2C
+select SND_SOC_CX0X72X if I2C
 ```
 
-7. **Make sure SND_SOC_CX2072X is selected.**
+7. **Make sure SND_SOC_CX0X72X is selected.**
 
 ### Instantiate the Codec Device ###
 
@@ -175,10 +175,10 @@ For Rpi, this should be at <kernel>/arch/arm/boot/dts/overlays/rpi-xxx.dts
 If the kernel version does not support the device tree, then you must initiate the I2S codec device using the board file. The location of the board file should be at <kernel>/arch/arm/mach-xxx/, where `xxx` is the name of SoC.
 Use the following information to Instantiate the I2S codec device.
 
-| Type        | Value     |
-| ----------- | --------- |
-| I2C Address | `0x33h`   |
-| I2C ID      | `cx20721` |
+| Type        | Value                  |
+| ----------- | ---------------------- |
+| I2C Address | `0x33h`                |
+| I2C ID      | `cx20721` or `cx20723` |
 
 ### Adding ASoC Machine Driver  ###
 The purpose of the machine driver is to glue the ASoC platform and the ASoC codec driver together. The location of the machine driver files should be at <kernel>/sound/soc/<SoC Name>
@@ -211,13 +211,17 @@ CONFIG_SND_SIMPLE_CARD=m
 
 Then add the following into the device tree for  `simple-card` driver configuration.
 
-Use Synaptics Voice DSP (e.g. CX2092X) as the I2S master to provide BLK and LRCK
+There are two use cases that you can use on your board.
+
+
+
+**Case 1:** Use Synaptics Voice DSP (e.g. CX2092X) as the I2S master to provide BLK and LRCK
 
 The block diagram is shown below:
 
-![cx2072x_diagram](https://user-images.githubusercontent.com/25654620/52041796-6b6a2d80-2576-11e9-8bab-710bcb3665e8.png)
+![case1](https://user-images.githubusercontent.com/25654620/52041784-5e4d3e80-2576-11e9-98ac-55921fc69467.png)
 
-Configure settings using the device tree:
+Configure **Case 1** settings using the device tree:
 ```c
 sound0: sound0@0 {
     compatible = "simple-audio-card";
@@ -245,14 +249,53 @@ sound0: sound0@0 {
 };
 ```
 
+
+
+**Case 2:** Use SoC (e.g. BCM2709) as the I2S master to provide BLK and LRCK.
+
+The block diagram is shown below:
+
+![case2](https://user-images.githubusercontent.com/25654620/52041792-6907d380-2576-11e9-90c9-0d7a7d364b9b.png)
+
+Configure **Case 2** settings using the device tree:
+```c
+sound0: sound0@0 {
+    compatible = "simple-audio-card";
+    simple-audio-card,name = "cx-smart-speaker"; /* Strongly recommend use this name, it can be communacated by thin client. If you change the name, you have to change thin cilent app as well */
+     simple-audio-card,format = "i2s";
+     simple-audio-card,widgets =
+     "Headphone", "Headphones",
+     "Speaker", "Speakers";
+     simple-audio-card,routing =
+     "Headphones", "PORTA",
+     "Speakers", "PORTG";
+     simple-audio-card,bitclock-master = <&sound0_master>;     /* bclk source */
+     simple-audio-card,frame-master = <&sound0_master>;  /* frame sync source */
+     simple-audio-card,hp-det-gpio = <&gpio 25 1>; /* headphone detection pin */
+     
+     sound0_master: simple-audio-card,cpu {
+             sound-dai = <&i2s>;
+     };
+
+     simple-audio-card,codec {
+             sound-dai = <&cx20721 1>;
+             system-clock-frequency = <12288000>; /* Configure MCLK freq */
+     };
+
+};
+```
+
 #### b. Using existing machine driver on your board
 
 If your embedded board/platform cannot support a `simple-card` driver, you must create or modify an existing machine driver as follows.
 
 1. **Add snd_soc_dai_link and configure the audio serial port format**
 
-    Use the Synaptics Voice DSP (e.g. CX2092X) as the I2S master to provide BLK and LRCK.
+   As mentioned in the simple audio card approach, there are two cases that describe how you can use your board.
 
+   
+
+**Case 1:** Use the Synaptics Voice DSP (e.g. CX2092X) as the I2S master to provide BLK and LRCK.
 
 ```c
    static struct snd_soc_dai_link cxsmtspk_pi_soundcard_dai = {
@@ -263,9 +306,22 @@ If your embedded board/platform cannot support a `simple-card` driver, you must 
    };
 ```
 
+ 
+
+**Case 2:** Use the SoC (e.g. BCM2709) as the I2S master to provide BLK and LRCK.
+
+```c
+   static struct snd_soc_dai_link cxsmtspk_pi_soundcard_dai = {
+   	.codec_dai_name = "CX2072X-dsp",
+   	.dai_fmt = SND_SOC_DAIFMT_I2S | SND_SOC_DAIFMT_CBS_CFS |
+   		   SND_SOC_DAIFMT_NB_NF,
+   	…SKIP…
+   };
+```
 
 
- The following lists other supported audio serial formats.
+
+The following lists other supported audio serial formats.
 
  Data format should be one of the following modes:
 
@@ -282,6 +338,7 @@ Clock source should be one of the following modes:
 |          Flag          |        Description        |
 | -------------------- | ----------------------- |
 | SND_SOC_DAIFMT_CBS_CFS   |        CX2X72X is I2S slave          |
+| SND_SOC_DAIFMT_CBM_CFM |   CX2X72X is I2S master   |
 
 Clock type should be one of the following modes:
 
@@ -411,21 +468,15 @@ The following lists common issues that may be encountered when using the porting
 
    Assuming you are using the I2C-1 bus, use the command: 
 
-   ```shell 
-cat /sys/kernel/debug/regmap/1-0033/registers 
-   ```
-
-
+   ```shell cat /sys/kernel/debug/regmap/1-0033/registers ```
 
 
 4. **How do I display the driver version that is being used?**
 
-   Use the command `dmesg` and find the following log:
+   Use the command "dmesg" and find the following log:
 
-   ```shell 
-CX2072X 1-0033: driver version: 4.4.xx
-   ```
 
+   ```shell CX2072X 1-0033: driver version: 4.4.xx ```
 
 
 ## References
