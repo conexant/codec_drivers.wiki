@@ -138,7 +138,7 @@ config SND_SOC_CX2072X
 select SND_SOC_CX0X72X if I2C
 ```
 
-7. **Make sure SND_SOC_CX0X72X is selected.**
+7. **Make sure SND_SOC_CX2X72X is selected.**
 
 ### Instantiate the Codec Device ###
 
@@ -205,6 +205,7 @@ Enable the `simple-card` sound card module via "make menuconfig"
 ![menuconfig](https://user-images.githubusercontent.com/25654620/52042051-1ed32200-2577-11e9-8e92-bc493e27458d.png)
 
 Then add the following into the default configuration file (e.g. <your board>_defconfig )
+
 ```c
 CONFIG_SND_SIMPLE_CARD=m
 ```
