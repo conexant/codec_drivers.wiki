@@ -52,7 +52,7 @@ The files associated with the porting are:
 ### Enable the DMIC driver to Linux Kernel ###
 The DMIC driver can be loaded by enabling the kernel option using a command such as `make menuconfig`
 
-```
+```c 
 CONFIG_SND_SOC_DMIC
 ```
 
