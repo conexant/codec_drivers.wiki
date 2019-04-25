@@ -163,7 +163,9 @@ codec_i2c: cx9000@33 {
 
 Add the above code into your device tree according to your board dts file.
 
-For Rpi, this should be at <kernel>/arch/arm/boot/dts/overlays/rpi-xxx.dts
+For Rpi, this should be at <kernel>/arch/arm/boot/dts/overlays/rpi-xxx.dts.
+
+Here the reference [arch/arm/boot/dts/overlays/rpi-cxsmartspk2-i2s-plus-overlay.dts](https://github.com/conexant/codec_drivers/blob/rpi-4.4.y/arch/arm/boot/dts/overlays/rpi-cxsmartspk2-i2s-plus-overlay.dts)
 
 #### b. Using Board File ####
 
