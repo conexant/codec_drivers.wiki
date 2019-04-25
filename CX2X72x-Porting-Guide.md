@@ -170,6 +170,8 @@ Add the above code into your device tree according to your board dts file.
 
 For Rpi, this should be at <kernel>/arch/arm/boot/dts/overlays/rpi-xxx.dts
 
+Here is the reference [arch/arm/boot/dts/overlays/rpi-cxsmartspk-i2s-overlay.dts](https://github.com/conexant/codec_drivers/blob/rpi-4.4.y/arch/arm/boot/dts/overlays/rpi-cxsmartspk-i2s-overlay.dts)
+
 #### b. Using Board File ####
 
 If the kernel version does not support the device tree, then you must initiate the I2S codec device using the board file. The location of the board file should be at <kernel>/arch/arm/mach-xxx/, where `xxx` is the name of SoC.
