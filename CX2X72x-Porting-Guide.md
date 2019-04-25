@@ -104,11 +104,11 @@ This section describes the procedure to compile and integrate all the required s
 
 The files associated with this device are:
 
-- [sound/soc/codecs/CX2072X.c](https://github.com/conexant/codec_drivers/blob/rpi-4.4.y/sound/soc/codecs/CX2072X.c)
+- [sound/soc/codecs/CX2072X.c](https://github.com/conexant/codec_drivers/blob/rpi-4.4.y/sound/soc/codecs/cx2072x.c)
 
-- [sound/soc/codecs/CX2072X.h](https://github.com/conexant/codec_drivers/blob/rpi-4.4.y/sound/soc/codecs/CX2072X.h)
+- [sound/soc/codecs/CX2072X.h](https://github.com/conexant/codec_drivers/blob/rpi-4.4.y/sound/soc/codecs/cx2072x.h)
 
-- [Documentation/devicetree/bindings/sound/CX2072X.txt](https://github.com/conexant/codec_drivers/blob/rpi-4.4.y/Documentation/devicetree/bindings/sound/CX2072X.txt)
+- [Documentation/devicetree/bindings/sound/CX2072X.txt](https://github.com/conexant/codec_drivers/blob/rpi-4.4.y/Documentation/devicetree/bindings/sound/cx2072x.txt)
 
 ### Adding Codec Driver Module to Linux Kernel ###
 1. **Place driver files 'CX2072X.c' and 'CX2072X.h' at <kernel>/sound/soc/codecs**
@@ -151,7 +151,7 @@ Unlike PCI or USB devices, the audio codec is a platform device which is not enu
 
 #### a. Using Device Tree ####
 You can find the codec binding document at:
-<kernel>[/Documentation/devicetree/bindings/sound/CX2072X.txt](https://github.com/conexant/codec_drivers/blob/rpi-4.4.y/Documentation/devicetree/bindings/sound/CX2072X.txt) on backport branches list above.
+<kernel>[/Documentation/devicetree/bindings/sound/CX2072X.txt](https://github.com/conexant/codec_drivers/blob/rpi-4.4.y/Documentation/devicetree/bindings/sound/cx2072x.txt) on backport branches list above.
 
 Example:
 ```c
